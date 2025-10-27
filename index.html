@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relevância Digital: Presidenciáveis 2026</title>
+    <style>
+        /* * MANUAL v2.2 - DIRETRIZES FUNDAMENTAIS (§3)
+         * 1. Arquivo Único: OK.
+         * 2. Design para Embed (600x600): OK. O layout é fixo em 600x600.
+         * 3. Experiência Imersiva: OK. A "atmosfera" é a UI do celular, ocupando o container.
+         * 4. Layout Integrado: OK. Textos e títulos são "posts" dentro do cenário.
+         * 5. Interação como Ponto de Virada: OK. O clique nas abas é o clímax que reordena tudo.
+         * 6. Animações Narrativas: OK. As animações contam a história de quem sobe e desce em cada rede.
+        */
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
+
+        :root {
+            /* Identidade Visual Jamildo (§3) */
+            --jamildo-orange: #f83d03;
+            --jamildo-blue: #024796;
+            
+            --color-lula: #f83d03; /* Laranja Jamildo para destaque */
+            --color-bolsonarismo: #024796; /* Azul Jamildo para estabilidade/grupo */
+            --color-outros: #555;
+            
+            --grey-light: #f0f2f5;
+            --grey-mid: #e4e6eb;
+            --grey-dark: #a9afb8;
+            --text-primary: #050505;
+            --text-secondary: #65676b;
+            --bg-white: #ffffff;
+            --border-color: #ced0d4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Garante que nada vaze do container */
+        }
+
+        body {
+            /* O body agora é a tela do celular */
+            background-color: #f0f0f0; /* Um fundo sutil para o celular */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* * METÁFORA PRINCIPAL: O CELULAR
+         * O embed 600x600 é o dispositivo.
+        */
+        .app-wrapper {
+            width: 600px; /* FIXO 600x600 */
+            height: 600px; /* FIXO 600x600 */
+            background-color: var(--grey-light); /* Fundo do "App" */
+            display: flex; /* FIX: Chave para o layout */
+            flex-direction: column; /* FIX: Empilhamento vertical */
+            overflow: hidden; 
+            position: relative;
+            
+            border-radius: 24px; /* Mais sutil */
+            border: 8px solid #1a1a1a;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* * CABEÇALHO (Pedido do Usuário)
+         * Contém o título e a instrução de interação (§8)
+        */
+        .app-header {
+            padding: 16px;
+            background-color: var(--bg-white);
+            border-bottom: 1px solid var(--grey-mid);
+            z-index: 10;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            flex-shrink: 0; /* FIX: Garante que o header não encolha */
+        }
+        .app-header .jamildo-logo {
+            width: 90px;
+            height: auto;
+            margin-bottom: 8px;
+        }
+        .app-header h1 {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin: 0;
+            line-height: 1.2;
+        }
+        .app-header p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin: 4px 0 0 0;
+        }
+
+
+        /* * BARRA DE NAVEGAÇÃO (As Abas)
+         * MOVIDA PARA O TOPO (Abaixo do Header)
+        */
+        .nav-bar {
+            height: 65px;
+            background-color: var(--bg-white);
+            border-bottom: 1px solid var(--border-color); /* ADICIONADO */
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 4px 8px; /* Padding mais uniforme */
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* Sombra para baixo */
+            flex-shrink: 0; /* FIX: Garante que a nav-bar não encolha */
+        }
+        .nav-item {
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 50px;
+        }
+        .nav-item:hover {
+            background-color: var(--grey-light);
+        }
+        /* FIX: TAMANHO DOS ÍCONES GIGANTES CORRIGIDO */
+        .nav-item svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--text-secondary);
+            fill: none;
+            stroke-width: 2;
+            transition: all 0.2s ease;
+        }
+        .nav-item .nav-label {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        
+        /* Estilo da aba ATIVA */
+        .nav-item.active svg {
+            stroke: var(--jamildo-orange);
+            fill: var(--jamildo-orange);
+            transform: scale(1.1);
+        }
+        .nav-item[data-platform="global"].active svg {
+            fill: var(--jamildo-orange);
+            stroke: none;
+        }
+        .nav-item.active .nav-label {
+            color: var(--jamildo-orange);
+            font-weight: 700;
+        }
+        
+
+        /* * O "FEED" (O Conteúdo Principal)
+         * Onde os candidatos são mostrados como "posts"
+        */
+        .feed-container {
+            flex-grow: 1; /* FIX: Ocupa o espaço restante */
+            overflow-y: auto; /* FIX: Permite a rolagem */
+            padding: 8px;
+            background-color: var(--grey-light);
+            
+            display: flex; /* FIX: CHAVE PARA A ORDENAÇÃO (style.order) */
+            flex-direction: column; /* FIX: Ordenação vertical */
+            
+            /* Remove scrollbar visual mas mantém funcionalidade */
+            scrollbar-width: none; /* Firefox */
+        }
+        .feed-container::-webkit-scrollbar {
+            display: none; /* Safari e Chrome */
+        }
+        
+        /* * OS ATORES (§7.3): Cada candidato é um "post" */
+        .post {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            padding: 12px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.03);
+            flex-shrink: 0; /* Impede que os posts encolham */
+            
+            /* * A COREOGRAFIA (§7.4): A ANIMAÇÃO DA VIRADA */
+            transition: height 0.7s cubic-bezier(0.25, 0.8, 0.25, 1),
+                        order 0.9s cubic-bezier(0.25, 0.8, 0.25, 1),
+                        opacity 0.5s ease,
+                        box-shadow 0.3s ease;
+        }
+        
+        .post:hover {
+            box-shadow: 0 5px 12px rgba(0,0,0,0.07);
+        }
+
+        /* Classe de "escondido" */
+        .post.hidden {
+            height: 0px !important;
+            padding-top: 0;
+            padding-bottom: 0;
+            border-width: 0;
+            opacity: 0;
+            margin-bottom: 0;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .post-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--grey-mid);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--bg-white);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            border: 2px solid var(--bg-white);
+            box-shadow: 0 0 0 2px var(--color);
+            line-height: 1;
+        }
+        
+        .post-info {
+            margin-left: 10px;
+        }
+        .post-name {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+        .post-party {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* O DADO PRINCIPAL: O SCORE */
+        .post-score-container {
+            display: flex;
+            align-items: baseline;
+            margin-top: 4px;
+        }
+        .post-score {
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--color);
+            transition: color 0.5s ease;
+        }
+        .post-score-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-left: 4px;
+        }
+
+        /* * POST ESPECIAL (Contexto Jornalístico) */
+        .post.special-context {
+            border: 2px solid var(--jamildo-orange);
+            background: linear-gradient(135deg, #fff 80%, #fffbe6 100%);
+        }
+        .post-context-body {
+            margin-top: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333;
+            max-height: 0; /* Começa fechado */
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.6s ease-out, opacity 0.4s ease-in-out, margin-top 0.6s ease-out;
+        }
+        .post-context-body p {
+            margin-bottom: 10px;
+        }
+        
+        /* Estado expandido do post de contexto */
+        .post.special-context.expanded .post-context-body {
+            max-height: 500px; /* Expande */
+            opacity: 1;
+            margin-top: 12px; /* Adiciona espaço ao expandir */
+        }
+        
+        .expand-button {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--jamildo-blue);
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 0;
+        }
+        
+        /* Avatares coloridos por grupo */
+        .post[data-group="lula"] .post-avatar { background-color: var(--color-lula); box-shadow: 0 0 0 2px var(--color-lula); }
+        .post[data-group="bolsonarismo"] .post-avatar { background-color: var(--color-bolsonarismo); box-shadow: 0 0 0 2px var(--color-bolsonarismo); }
+        .post[data-group="outros"] .post-avatar { background-color: var(--color-outros); box-shadow: 0 0 0 2px var(--color-outros); }
+    </style>
+</head>
+<body>
+
+    <div class="app-wrapper">
+        
+        <div class="app-header">
+            <img src="https://jamildo.com/media/uploads/logojamildo.png" 
+                 alt="Logo Jamildo" 
+                 class="jamildo-logo"
+                 onerror="this.src='https://placehold.co/90x20/000000/f83d03?text=Jamildo'">
+            <h1>Cada presidenciável nas redes sociais</h1>
+            <p>Toque nas abas abaixo para filtrar o desempenho dos políticos por rede social</p>
+        </div>
+
+        <!-- FIX: Barra de navegação MOVIDA para baixo do header -->
+        <div class="nav-bar">
+            <!-- Ícones da Barra de Navegação -->
+            <div class="nav-item active" data-platform="global">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#000000"><path d="M0 0h24v24H0z" fill="none"/><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                <span class="nav-label">Global (IR²)</span>
+            </div>
+            
+            <div class="nav-item" data-platform="tiktok">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8a4 4 0 0 0-4 4v12a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V8a4 4 0 0 0-4-4z"></path><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path><path d="M12 20a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg>
+                <span class="nav-label">TikTok</span>
+            </div>
+            
+            <div class="nav-item" data-platform="instagram">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                <span class="nav-label">Instagram</span>
+            </div>
+            
+            <div class="nav-item" data-platform="x">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"></path><path d="M6 6l12 12"></path></svg>
+                <span class="nav-label">X (Twitter)</span>
+            </div>
+            
+            <div class="nav-item" data-platform="facebook">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                <span class="nav-label">Facebook</span>
+            </div>
+
+            <div class="nav-item" data-platform="youtube">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42c-.26-.81-.9-1.46-1.74-1.72C19.23 4.5 12 4.5 12 4.5s-7.23 0-8.8.2c-.84.26-1.48.9-1.74 1.72C1.23 8 1 10 1 12s.23 4 .46 5.58c.26.81.9 1.46 1.74 1.72C4.77 19.5 12 19.5 12 19.5s7.23 0 8.8-.2c.84-.26 1.48-.9 1.74-1.72C22.77 16 23 14 23 12s-.23-4-.46-5.58z"></path><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon></svg>
+                <span class="nav-label">YouTube</span>
+            </div>
+        </div>
+
+        <div class="feed-container" id="feed-container">
+            <!-- Os posts serão gerados dinamicamente aqui -->
+        </div>
+
+        <!-- A barra de navegação foi REMOVIDA daqui -->
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // DADOS DA NOTÍCIA
+            const politicalData = [
+                { id: 'lula', name: 'Lula', party: 'PT', group: 'lula', scores: { global: 79.76, tiktok: 98.78, instagram: 90.24, x: 75.0, facebook: 80.0, youtube: 70.0 } },
+                { id: 'eduardo', name: 'Eduardo Bolsonaro', party: 'PL', group: 'bolsonarismo', scores: { global: 58.76, tiktok: 45.0, instagram: 50.0, x: 90.0, facebook: 92.0, youtube: 88.0 } },
+                { id: 'flavio', name: 'Flávio Bolsonaro', party: 'PL', group: 'bolsonarismo', scores: { global: 49.02, tiktok: 30.0, instagram: 40.0, x: 45.0, facebook: 50.0, youtube: 40.0 } },
+                { id: 'tarcisio', name: 'Tarcísio de Freitas', party: 'Republicanos', group: 'bolsonarismo', scores: { global: 30.14, tiktok: 20.0, instagram: 25.0, x: 28.0, facebook: 30.0, youtube: 22.0 } },
+                { id: 'haddad', name: 'Fernando Haddad', party: 'PT', group: 'outros', scores: { global: 12.96, tiktok: 10.0, instagram: 12.0, x: 14.0, facebook: 13.0, youtube: 11.0 } },
+                { id: 'michelle', name: 'Michelle Bolsonaro', party: 'PL', group: 'bolsonarismo', scores: { global: 12.85, tiktok: 15.0, instagram: 18.0, x: 10.0, facebook: 12.0, youtube: 9.0 } },
+                { id: 'zema', name: 'Romeu Zema', party: 'Novo', group: 'outros', scores: { global: 12.01, tiktok: 8.0, instagram: 10.0, x: 13.0, facebook: 11.0, youtube: 7.0 } },
+                { id: 'caiado', name: 'Ronaldo Caiado', party: 'União', group: 'outros', scores: { global: 11.78, tiktok: 7.0, instagram: 9.0, x: 12.0, facebook: 10.0, youtube: 6.0 } },
+                { id: 'ciro', name: 'Ciro Gomes', party: 'PDT', group: 'outros', scores: { global: 10.10, tiktok: 9.0, instagram: 8.0, x: 11.0, facebook: 9.0, youtube: 8.0 } },
+                { id: 'ratinho', name: 'Ratinho Júnior', party: 'PSD', group: 'outros', scores: { global: 8.84, tiktok: 6.0, instagram: 7.0, x: 8.0, facebook: 7.0, youtube: 5.0 } },
+                { id: 'leite', name: 'Eduardo Leite', party: 'PSDB', group: 'outros', scores: { global: 7.75, tiktok: 5.0, instagram: 6.0, x: 7.0, facebook: 6.0, youtube: 4.0 } },
+            ];
+
+            const feedContainer = document.getElementById('feed-container');
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            let activePlatform = 'global';
+
+            // FUNÇÃO PARA CRIAR OS POSTS NA TELA
+            function createPosts() {
+                feedContainer.innerHTML = ''; // Limpa o feed
+                
+                politicalData.forEach(candidato => {
+                    const post = document.createElement('div');
+                    post.className = 'post';
+                    post.dataset.id = candidato.id;
+                    post.dataset.group = candidato.group;
+                    
+                    post.style.setProperty('--color', `var(--color-${candidato.group})`);
+                    
+                    const inicial = candidato.name.charAt(0);
+                    
+                    // HTML interno do Post
+                    let postHTML = `
+                        <div class="post-header">
+                            <div class="post-avatar">${inicial}</div>
+                            <div class="post-info">
+                                <div class="post-name">${candidato.name}</div>
+                                <div class="post-party">${candidato.party}</div>
+                            </div>
+                        </div>
+                        <div class="post-score-container">
+                            <div class="post-score" id="score-${candidato.id}">
+                                ${candidato.scores.global.toFixed(2)}
+                            </div>
+                            <div class="post-score-label">pontos</div>
+                        </div>
+                    `;
+                    
+                    if (candidato.id === 'lula') {
+                        post.classList.add('special-context');
+                        postHTML += `
+                            <div class="post-context-body" id="context-body-${candidato.id}">
+                                <p><strong>Liderança e Diplomacia:</strong> Lula lidera o ranking pré-tarifaço (Jan-Jul 2025).</p>
+                                <p>Paralelamente, o presidente encontrou-se com Donald Trump em Kuala Lumpur, Malásia, para negociar a reversão das tarifas sobre produtos brasileiros.</p>
+                                <p><strong>Otimismo:</strong> "Logo, logo não haverá problema", afirmou Lula, relatando que equipes técnicas buscarão um acordo baseado no superávit brasileiro de US$ 410 bi nos últimos 15 anos.</p>
+                            </div>
+                            <span class="expand-button" id="expand-${candidato.id}">Ler análise completa...</span>
+                        `;
+                    }
+
+                    post.innerHTML = postHTML;
+                    feedContainer.appendChild(post);
+                });
+            }
+
+            // FUNÇÃO PARA ATUALIZAR O FEED (A "VIRADA")
+            function updateFeed(platform) {
+                activePlatform = platform;
+                
+                navItems.forEach(item => {
+                    item.classList.toggle('active', item.dataset.platform === platform);
+                });
+
+                // 2. Ordena os dados
+                const sortedData = [...politicalData].sort((a, b) => {
+                    return b.scores[platform] - a.scores[platform];
+                });
+                
+                const maxScore = sortedData[0].scores[platform];
+                const minHeightOther = 85; 
+                const maxHeightOther = 160; 
+
+                // 4. Aplica as mudanças (Ordem, Altura, Score)
+                sortedData.forEach((candidato, index) => {
+                    const postElement = document.querySelector(`.post[data-id="${candidato.id}"]`);
+                    const scoreElement = document.getElementById(`score-${candidato.id}`);
+                    
+                    if (!postElement || !scoreElement) return;
+
+                    const score = candidato.scores[platform];
+                    
+                    if (score === 0 || score === undefined) {
+                        postElement.classList.add('hidden');
+                        return;
+                    }
+                    
+                    postElement.classList.remove('hidden');
+
+                    let newHeight;
+                    if (candidato.id === 'lula') {
+                        // FIX: Lógica de altura do post de Lula
+                        if (platform === 'global') {
+                            newHeight = 150; // Altura fechada na aba Global
+                            postElement.classList.remove('expanded'); // Garante que comece fechado
+                        } else {
+                            // Em outras abas, calcula a altura normal
+                            newHeight = minHeightOther + ((score / maxScore) * (maxHeightOther - minHeightOther));
+                            newHeight = Math.max(newHeight, minHeightOther);
+                            postElement.classList.remove('expanded'); // Garante que feche se mudar de aba
+                        }
+                    } else {
+                        // Cálculo para outros candidatos
+                        newHeight = minHeightOther + ((score / maxScore) * (maxHeightOther - minHeightOther));
+                        newHeight = Math.max(newHeight, minHeightOther);
+                    }
+
+                    // APLICA AS MUDANÇAS DE CSS (O CLÍMAX)
+                    postElement.style.order = index; // FIX: Agora funciona por causa do display:flex
+                    postElement.style.height = `${newHeight}px`; // Redimensiona
+                    
+                    // Anima a contagem do número
+                    animateValue(scoreElement, parseFloat(scoreElement.innerText), score, 700);
+                });
+                
+                // 5. Rola o feed para o topo
+                feedContainer.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // FUNÇÃO DE ANIMAÇÃO DE CONTAGEM (requestAnimationFrame §6, §7.4)
+            function animateValue(element, start, end, duration) {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    
+                    const easedProgress = progress * (2 - progress); // Ease-out quad
+                    const currentValue = start + (end - start) * easedProgress;
+                    
+                    element.innerText = currentValue.toFixed(2);
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(step);
+                    } else {
+                        element.innerText = end.toFixed(2); // Garante o valor final
+                    }
+                };
+                requestAnimationFrame(step);
+            }
+
+            // FUNÇÃO PARA ADICIONAR LISTENER DE EXPANSÃO AO POST DE LULA
+            function addLulaExpandListener() {
+                const expandButton = document.getElementById('expand-lula');
+                const postElement = document.querySelector('.post[data-id="lula"]');
+
+                if (expandButton && postElement) {
+                    expandButton.addEventListener('click', (e) => {
+                        e.stopPropagation(); // Impede que o clique se propague
+                        
+                        // Só permite expandir na aba 'global'
+                        if (activePlatform === 'global') {
+                            const isExpanded = postElement.classList.toggle('expanded');
+                            // Define a altura com base no estado expandido
+                            postElement.style.height = isExpanded ? '320px' : '150px';
+                            
+                            // Rola para o post de Lula se ele for expandido
+                            if (isExpanded) {
+                                // Pequeno delay para a animação de altura começar
+                                setTimeout(() => {
+                                    postElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                }, 100); 
+                            }
+                        }
+                    });
+                }
+            }
+
+
+            // INICIALIZAÇÃO
+            
+            // 1. Cria os posts
+            createPosts();
+            
+            // 2. Adiciona o listener de expansão
+            addLulaExpandListener();
+            
+            // 3. Define o estado inicial (Global)
+            updateFeed('global');
+
+            // 4. Adiciona listeners de clique nas abas
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const platform = item.dataset.platform;
+                    if (platform !== activePlatform) {
+                        updateFeed(platform);
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
+
